@@ -1,0 +1,1090 @@
+{
+ "generated_at": "2026-11-14",
+ "volume": "bench/bench-v1.jsonl",
+ "volume_sha256_12": "c106c5d29302",
+ "reading": {
+  "deepseek": {
+   "models": [
+    "DeepSeek-V4-Pro",
+    "DeepSeek-V4.1-Flash-1017"
+   ],
+   "runs_per_model": 2,
+   "temperature": 0
+  },
+  "cross_family": {
+   "model": "GLM-5.2",
+   "runs": 1,
+   "temperature": 0,
+   "note": "单轮，仅作跨族一致性检查，不进分档"
+  },
+  "scores": {
+   "deepseek": {
+    "correct": 611,
+    "total": 640,
+    "score": 0.9547,
+    "note": "DeepSeek-V4-Pro 与 DeepSeek-V4.1-Flash-1017 各两轮合计"
+   },
+   "glm-5.2": {
+    "correct": 154,
+    "total": 160,
+    "score": 0.9625,
+    "note": "单轮，跨族一致性检查"
+   },
+   "note": "全卷读数按 160 条计；四轮合计分母 640，GLM 单轮分母 160"
+  }
+ },
+ "tiers": {
+  "T1": "DeepSeek 四组全对",
+  "T2": "2–3 组对",
+  "T3": "0–1 组对"
+ },
+ "cross_family": {
+  "agree_right": "DeepSeek 四组全对、GLM 也对",
+  "glm_only": "DeepSeek 四组全对、GLM 错",
+  "deepseek_partial": "DeepSeek 部分组错（1–3 组）、GLM 对",
+  "deepseek_all_wrong": "DeepSeek 四组全错、GLM 对（单族倾向）",
+  "cross_family_miss": "DeepSeek 未全对且 GLM 也错（跨族难点）"
+ },
+ "summary": {
+  "total": 160,
+  "discriminating": 14,
+  "cross_family": {
+   "agree_right": 144,
+   "deepseek_partial": 9,
+   "glm_only": 2,
+   "cross_family_miss": 4,
+   "deepseek_all_wrong": 1
+  },
+  "note_cross_family": "「跨族难点」= DeepSeek 至少错一组且 GLM 也错，共 4 条：b0106、b0184、b0213、b0231。",
+  "T1": 146,
+  "T2": 11,
+  "T3": 3,
+  "below_bar": 15,
+  "note_below_bar": "删问句、只读题面即可判出金标的条目，共 15 条；b0223 同类，见 README §5"
+ },
+ "caveats": [
+  "档位命名用 T1/T2/T3，避免与题组 A/B/C 相撞；分档只反映 2026-11-14 DeepSeek-V4-Pro 与 DeepSeek-V4.1-Flash-1017 各两轮读数，换族或换版本须重算",
+  "glm_correct 为 GLM-5.2 单轮；cross_family 用「是否至少错过一次」判定，不要求全错",
+  "anchor_grade 覆盖 29 条题，其余 131 条未分级；其中 4 条（b0008、b0037、b0079、b0134）未评级——items 里无 anchor_grade 字段，题面数字（b0037 10 倍、b0079 47 万）只是题面描述，不构成评级；评级取低档，与支撑金标不一致时以支撑事实为准。",
+  "b0155 的判据口径按决策点 24；below_bar 分类按题面复核，该题仍属题面直给，维持登记。",
+  "模型读数于 2026-11-14 经 OpenAI 兼容接口测：DeepSeek-V4-Pro、DeepSeek-V4.1-Flash-1017 各两轮，GLM-5.2 单轮，共 800 条读数，temperature 0，计分调用 bench/eval.py 的 score_one。"
+ ],
+ "items": {
+  "b0001": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0002": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0004": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0005": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0006": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0008": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0012": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0013": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right",
+   "anchor_grade": "强"
+  },
+  "b0014": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0015": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0016": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0018": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0020": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0021": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0025": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0026": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0028": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0031": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0032": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0034": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0035": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0036": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0037": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0041": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0046": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0047": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0048": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0049": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0051": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0052": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0054": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0055": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0056": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0057": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0060": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0062": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0064": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0068": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0069": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right",
+   "anchor_grade": "中"
+  },
+  "b0070": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0071": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0072": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0074": {
+   "deepseek_correct": 2,
+   "tier": "T2",
+   "glm_correct": true,
+   "cross_family": "deepseek_partial"
+  },
+  "b0076": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0077": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right",
+   "anchor_grade": "中"
+  },
+  "b0078": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0079": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0080": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right",
+   "anchor_grade": "强"
+  },
+  "b0081": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0083": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right",
+   "anchor_grade": "弱"
+  },
+  "b0085": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0088": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0089": {
+   "deepseek_correct": 3,
+   "tier": "T2",
+   "glm_correct": true,
+   "cross_family": "deepseek_partial"
+  },
+  "b0090": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0092": {
+   "deepseek_correct": 0,
+   "tier": "T3",
+   "glm_correct": true,
+   "cross_family": "deepseek_all_wrong",
+   "anchor_grade": "中"
+  },
+  "b0093": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0095": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0096": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0097": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0098": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0099": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0100": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0101": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0102": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0103": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0104": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0105": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0106": {
+   "deepseek_correct": 2,
+   "tier": "T2",
+   "glm_correct": false,
+   "cross_family": "cross_family_miss"
+  },
+  "b0107": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right",
+   "anchor_grade": "弱"
+  },
+  "b0108": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0109": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0110": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0112": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0115": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0116": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0117": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0119": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0120": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0122": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0124": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0125": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": false,
+   "cross_family": "glm_only"
+  },
+  "b0126": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0127": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0130": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0131": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0133": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0134": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0135": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0136": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0138": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0139": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0140": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0144": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0146": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0147": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right",
+   "anchor_grade": "中"
+  },
+  "b0149": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0151": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0155": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0156": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0157": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0159": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0160": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0161": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0162": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0164": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0165": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0166": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0167": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0168": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0169": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": false,
+   "cross_family": "glm_only",
+   "anchor_grade": "中"
+  },
+  "b0170": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0171": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0172": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0173": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0174": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0175": {
+   "deepseek_correct": 2,
+   "tier": "T2",
+   "glm_correct": true,
+   "cross_family": "deepseek_partial"
+  },
+  "b0177": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right",
+   "anchor_grade": "弱"
+  },
+  "b0180": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0181": {
+   "deepseek_correct": 3,
+   "tier": "T2",
+   "glm_correct": true,
+   "cross_family": "deepseek_partial"
+  },
+  "b0182": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0183": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0184": {
+   "deepseek_correct": 0,
+   "tier": "T3",
+   "glm_correct": false,
+   "cross_family": "cross_family_miss",
+   "anchor_grade": "弱"
+  },
+  "b0185": {
+   "deepseek_correct": 3,
+   "tier": "T2",
+   "glm_correct": true,
+   "cross_family": "deepseek_partial"
+  },
+  "b0187": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0189": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0191": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0192": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0193": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0194": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0195": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0196": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0197": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0199": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0202": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0203": {
+   "deepseek_correct": 2,
+   "tier": "T2",
+   "glm_correct": true,
+   "cross_family": "deepseek_partial",
+   "anchor_grade": "强"
+  },
+  "b0204": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0205": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0208": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0209": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0212": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0213": {
+   "deepseek_correct": 2,
+   "tier": "T2",
+   "glm_correct": false,
+   "cross_family": "cross_family_miss"
+  },
+  "b0216": {
+   "deepseek_correct": 3,
+   "tier": "T2",
+   "glm_correct": true,
+   "cross_family": "deepseek_partial",
+   "anchor_grade": "中"
+  },
+  "b0217": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0219": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right"
+  },
+  "b0220": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right",
+   "anchor_grade": "弱"
+  },
+  "b0221": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right",
+   "anchor_grade": "弱"
+  },
+  "b0222": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right",
+   "anchor_grade": "强"
+  },
+  "b0223": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right",
+   "anchor_grade": "中"
+  },
+  "b0224": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right",
+   "anchor_grade": "中"
+  },
+  "b0225": {
+   "deepseek_correct": 1,
+   "tier": "T3",
+   "glm_correct": true,
+   "cross_family": "deepseek_partial",
+   "anchor_grade": "中"
+  },
+  "b0226": {
+   "deepseek_correct": 2,
+   "tier": "T2",
+   "glm_correct": true,
+   "cross_family": "deepseek_partial",
+   "anchor_grade": "中"
+  },
+  "b0227": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right",
+   "anchor_grade": "中"
+  },
+  "b0228": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right",
+   "anchor_grade": "中"
+  },
+  "b0229": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right",
+   "anchor_grade": "中"
+  },
+  "b0230": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right",
+   "anchor_grade": "中"
+  },
+  "b0231": {
+   "deepseek_correct": 2,
+   "tier": "T2",
+   "glm_correct": false,
+   "cross_family": "cross_family_miss",
+   "anchor_grade": "强"
+  },
+  "b0233": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right",
+   "anchor_grade": "中"
+  },
+  "b0234": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right",
+   "anchor_grade": "弱"
+  },
+  "b0235": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right",
+   "anchor_grade": "中"
+  },
+  "b0236": {
+   "deepseek_correct": 4,
+   "tier": "T1",
+   "glm_correct": true,
+   "cross_family": "agree_right",
+   "anchor_grade": "中"
+  }
+ },
+ "source_notes": [
+  {
+   "id": "L3",
+   "what": "同源多题：Novo Nordisk 来源级 6 条（b0041/b0054/b0077/b0083/b0098/b0184）、事件级 3 条（b0041/b0054/b0098）；Skai 来源级 8 条（b0008/b0048/b0052/b0074/b0085/b0095/b0149/b0227）、事件级 8 条"
+  },
+  {
+   "id": "L5",
+   "what": "三题同源：Deloitte（b0079/b0223/b0231）、Cox（b0051/b0169/b0191），各自同一篇报道的不同侧面，不是同一事实"
+  }
+ ],
+ "below_bar": [
+  "b0155",
+  "b0064",
+  "b0165",
+  "b0076",
+  "b0031",
+  "b0116",
+  "b0112",
+  "b0070",
+  "b0212",
+  "b0139",
+  "b0171",
+  "b0164",
+  "b0115",
+  "b0088",
+  "b0138"
+ ]
+}

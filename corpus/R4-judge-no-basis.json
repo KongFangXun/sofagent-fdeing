@@ -1,0 +1,12 @@
+{
+  "id": "R4-judge-no-basis",
+  "title": "判事件次行无依据",
+  "ruler": "events",
+  "base": "golden",
+  "expected_gate": "R4",
+  "expected_rc": 1,
+  "logs": {
+    "2026-11.md": "**2026-11-01** · 判 I-001 要不要接\n10:00 · 你 · 结论：接\n"
+  },
+  "rate_limit": 10
+}

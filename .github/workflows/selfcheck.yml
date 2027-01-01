@@ -1,0 +1,94 @@
+# CI：干净树绿 + 违规样本红（`tools/lib/gates.mjs` 先红一次）
+# 四步：三件 --selftest → 语料 22 例 → 破坏验证（改表头必须红）→ 文件卫生（`tools/check-hygiene.mjs`：注释行锚与超宽行）。其余文档规范仍由维护者自备工具执行，不入本仓。
+name: selfcheck
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  selfcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 三件 --selftest
+        run: |
+          node tools/check-ontology.mjs --selftest
+          node tools/check-events.mjs --selftest
+          node tools/fdeing.mjs --selftest
+      # 计数钉：清单（`tools/lib/version.mjs` 的 SELFTEST_KEYS）与断言分居两文件，跨两文件同步削时脚本自证失效（仍 rc=0），
+      # 由本步兜底——期望条数钉在 yml 里，与仓内可改的清单互为独立锚点。加断言须同步改这三行。
+      - name: 三件 selftest 计数钉（清单与断言跨文件同步削时由 CI 兜底）
+        run: |
+          set -e
+          ont=$(node tools/check-ontology.mjs --selftest | tail -1)
+          evt=$(node tools/check-events.mjs --selftest | tail -1)
+          main=$(node tools/fdeing.mjs --selftest | tail -1)
+          [ "$ont" = "selftest check-ontology · 39 过 / 0 败" ] || { echo "✗ ontology 计数漂移：$ont"; exit 1; }
+          [ "$evt" = "selftest check-events · 14 过 / 0 败" ] || { echo "✗ events 计数漂移：$evt"; exit 1; }
+          [ "$main" = "selftest fdeing · 42 过 / 0 败" ] || { echo "✗ fdeing 计数漂移：$main"; exit 1; }
+          echo "✓ 三件计数 39 / 14 / 42"
+      - name: 语料 22 例（红门集合 == expected_gate）
+        run: node tools/corpus-runner.mjs --verbose
+      # `tables.json` 与 `templates/` 同仓同权限可改，`--check-schema` 是两者唯一的交叉校验；不入 CI 即无门禁（改一边即静默漂移）。
+      - name: schema ↔ templates 表头交叉校验（tables.json 9 张表头逐字等于 templates/）
+        run: node tools/check-ontology.mjs --check-schema
+      - name: 破坏验证（改表头必须红，恒绿即判据无效）
+        run: |
+          rm -rf /tmp/red && cp -R toy/golden /tmp/red
+          sed -i 's/| 候选名称 | 业务定义 |/| 候选 | 业务定义 |/' /tmp/red/objects.md
+          if node tools/check-ontology.mjs --root /tmp/red --state-dir /tmp/st >/dev/null 2>&1; then
+            echo "✗ 破坏副本仍 rc=0，判据失效"; exit 1
+          fi
+          echo "✓ 破坏副本 rc=1"
+      # 文件卫生：代码注释里的数字行锚必腐（行号随上方增删漂移，锚点扫描只扫 *.md 查不到）；正文超宽行拆行要破表或改语义，故表行与代码豁免。
+      #   selftest 计数钉在下一行（期望条数 = version.mjs 的 SELFTEST_KEYS.hygiene 长度，与断言分居两文件）；破坏验证证尺子不是恒绿。
+      - name: 文件卫生 selftest + 计数钉（注释行锚 · 超宽行）
+        run: |
+          set -e
+          node tools/check-hygiene.mjs --selftest
+          hy=$(node tools/check-hygiene.mjs --selftest | tail -1)
+          [ "$hy" = "selftest check-hygiene · 59 过 / 0 败" ] || { echo "✗ hygiene 计数漂移：$hy"; exit 1; }
+      - name: 文件卫生实扫（干净树必须 0 条）
+        run: node tools/check-hygiene.mjs
+      - name: 文件卫生破坏验证（回填行锚与超宽行必须红，恒绿即尺子失效）
+        run: |
+          set -e
+          # 探针一：中文「第 N 行」；探针二：文件行锚形态（N-1 加固前 0 命中，证明扩面不是恒绿）
+          sed -i 's/（见 usage() 的用法块）/（用法第 39 行）/' tools/fdeing.mjs
+          if node tools/check-hygiene.mjs >/dev/null 2>&1; then echo "✗ 回填数字行锚仍 rc=0，尺 A 失效"; exit 1; fi
+          git checkout -q -- tools/fdeing.mjs
+          sed -i '1a\// 探针：见 fdeing.mjs:42' tools/export.mjs
+          if node tools/check-hygiene.mjs >/dev/null 2>&1; then echo "✗ 回填文件行锚仍 rc=0，尺 A 扩面失效"; exit 1; fi
+          git checkout -q -- tools/export.mjs
+          printf '%s\n' "$(printf 'x%.0s' $(seq 1 121))" >> bench/README.md
+          if node tools/check-hygiene.mjs >/dev/null 2>&1; then echo "✗ 追加 121 码点正文行仍 rc=0，尺 B 失效"; exit 1; fi
+          git checkout -q -- bench/README.md
+          test -z "$(git status --porcelain)"
+          echo "✓ 两把尺均真红"
+      - name: 运行态不入库
+        run: |
+          node tools/fdeing.mjs watch --root toy --once >/dev/null
+          for f in .fdeing/events.jsonl .fdeing/window.json .fdeing/alerts.json; do
+            test -f "$f" || { echo "✗ 未生成运行态文件 $f"; exit 1; }
+            git check-ignore -q "$f" || { echo "✗ $f 未被 .gitignore 忽略"; exit 1; }
+          done
+          test -z "$(git status --porcelain)"
+          rm -rf .fdeing
+
+      # 跨仓同文（家族门面 AGENTS.md §5）：本仓 AGENTS.md §2 须与门面逐字相同。CI 克隆不到兄弟仓，只能钉门面 §2 的 sha256；
+      #   判据相关各仓钉**同一个值**——任一仓漂移即本仓红，各仓钉值不同即有人没同批改。四仓同批改 §2 时须同批换此值（所有者批准）。
+      #   行数须 ≥8：空对空 sha 相等会把「没写」判成「一致」。
+      - name: 跨仓同文——AGENTS §2 逐字相同（钉 sha256）
+        run: |
+          sec() { awk '/^## 2\./,/^## 3\./{if(/^## 3\./)exit;print}' AGENTS.md; }
+          n=$(sec | wc -l); [ "$n" -ge 8 ] || { echo "AGENTS.md §2 行数异常（实得 $n，期望 ≥8）：抽段失效或节被删"; exit 1; }
+          h=$(sec | sha256sum | cut -d' ' -f1)
+          [ "$h" = "5702bb90da039c1f9dfd94f45ffd3fed3bbe97c4f5a95785451577e761715f59" ] || { echo "AGENTS.md §2 与门面不同文（sha256=${h}）：须与门面 AGENTS.md §2 逐字相同，改红线须所有者批准并同批改四仓"; exit 1; }
+          echo "跨仓同文 OK：AGENTS.md §2 sha256 与门面一致"

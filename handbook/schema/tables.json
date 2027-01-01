@@ -1,0 +1,118 @@
+{
+  "$schema_note": "fdeing 门 1/3/4/5/6/7 表头判据源；门 2 用本件 columns 报已定位表的空单元格列名。columns 逐字来自 templates/（`tools/lib/md-tables.mjs`）。只收 9 张；verify 观测表不收。section = 节标题去编号。",
+  "tables": [
+    {
+      "id": "objects.candidates",
+      "file": "objects.md",
+      "section": "对象候选表",
+      "columns": [
+        "候选名称",
+        "业务定义",
+        "真实实例",
+        "来源系统",
+        "状态与动作",
+        "负责人"
+      ]
+    },
+    {
+      "id": "objects.attributes",
+      "file": "objects.md",
+      "section": "属性表",
+      "columns": [
+        "对象",
+        "属性名",
+        "类别",
+        "含义",
+        "来源与刷新",
+        "负责人"
+      ]
+    },
+    {
+      "id": "objects.bindings",
+      "file": "objects.md",
+      "section": "系统绑定表",
+      "columns": [
+        "本体对象ID",
+        "来源系统",
+        "取数端点",
+        "外部主键",
+        "字段映射",
+        "刷新方式"
+      ]
+    },
+    {
+      "id": "objects.states",
+      "file": "objects.md",
+      "section": "状态表",
+      "columns": [
+        "对象",
+        "状态",
+        "谁能改到这一状态",
+        "改完写回哪",
+        "能否回退"
+      ]
+    },
+    {
+      "id": "objects.relations",
+      "file": "objects.md",
+      "section": "关系表",
+      "columns": [
+        "关系名",
+        "从",
+        "到",
+        "含义",
+        "是否双向可查",
+        "谁维护"
+      ]
+    },
+    {
+      "id": "actions.actions",
+      "file": "actions.md",
+      "section": "动作表",
+      "columns": [
+        "动作",
+        "作用对象",
+        "when",
+        "效果（改什么并写回哪）",
+        "谁有权批",
+        "出错谁兜"
+      ]
+    },
+    {
+      "id": "bots.bots",
+      "file": "bots.md",
+      "section": "bot 表",
+      "columns": [
+        "bot_id",
+        "作用对象",
+        "动作集合",
+        "权限面（谁有权批）",
+        "责任人",
+        "越界谁拦"
+      ]
+    },
+    {
+      "id": "bots.handoffs",
+      "file": "bots.md",
+      "section": "交接表",
+      "columns": [
+        "bot_id",
+        "上游",
+        "下游"
+      ]
+    },
+    {
+      "id": "verify.questions",
+      "file": "verify.md",
+      "section": "能力问题清单",
+      "columns": [
+        "#",
+        "问题",
+        "谁问",
+        "答得出吗",
+        "落点",
+        "谁执行"
+      ]
+    }
+  ]
+}

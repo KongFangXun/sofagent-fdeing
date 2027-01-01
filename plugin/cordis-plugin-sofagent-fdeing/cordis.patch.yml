@@ -1,0 +1,8 @@
+# sofagent cordis-plugin-sofagent-fdeing bundle patch v1.0.0——注册为 DSH profile layer
+- insert:
+    - id: sofagent-fdeing
+      name: 'cordis-plugin-sofagent-fdeing'
+      inject: []
+      config:
+        seam: "non-seam:tool-set"    # 语义：非宿主事件接入（工具集）——只转发仓内 fdeing CLI，不订阅宿主事件、不代判本体对错
+        description: "fdeing 工具集转发（seam: non-seam:tool-set）——桥接 tools/fdeing.mjs 的 init/check/next/watch/verify/export 六种模式"

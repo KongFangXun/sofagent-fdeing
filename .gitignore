@@ -1,0 +1,12 @@
+.DS_Store
+__pycache__/
+/logs/
+!toy/logs/
+!toy/logs/**
+.fdeing/
+
+# 本机会话记忆（不入仓）
+.workbuddy/
+
+# 插件本地构建产物
+/plugin/cordis-plugin-sofagent-fdeing/dist/

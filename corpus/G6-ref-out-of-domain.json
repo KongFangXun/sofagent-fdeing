@@ -1,0 +1,12 @@
+{
+  "id": "G6-ref-out-of-domain",
+  "title": "graph 指回 verify#观测表（域外）→ G6 一条，不崩",
+  "ruler": "ontology",
+  "base": "golden",
+  "expected_gate": "G6",
+  "expected_rc": 1,
+  "files": {
+    "graph.md": "# golden 业务图：这一单涉及什么、怎么连\n\ngolden 小卷的绿侧样本。只有一张元素行表，语法见 `templates/graph.md` 元素行表。\n每行的「指回」都要能在 golden `objects.md` / `actions.md` 里解到一行，否则门 6 红。\n\n## 1. 元素行表\n\n| 类 | 内容 | 指回 |\n|---|---|---|\n| 节点 | 询价 | `verify#观测表/1` |\n| 节点 | 客户 | `objects#对象候选表/客户` |\n| 节点 | 排期 | `objects#对象候选表/排期` |\n| 边 | 发起 · 客户 → 询价 | `objects#关系表/发起` |\n| 边 | 占用 · 询价 → 排期 | `objects#关系表/占用` |\n| 状态 | 询价 · 新询价 | `objects#状态表/询价·新询价` |\n| 状态 | 询价 · 评估中 | `objects#状态表/询价·评估中` |\n| 状态 | 询价 · 议价中 | `objects#状态表/询价·议价中` |\n| 状态 | 询价 · 已接 | `objects#状态表/询价·已接` |\n| 状态 | 询价 · 已拒 | `objects#状态表/询价·已拒` |\n| 状态 | 客户 · 新客户 | `objects#状态表/客户·新客户` |\n| 状态 | 客户 · 已合作 | `objects#状态表/客户·已合作` |\n| 状态 | 排期 · 空闲 | `objects#状态表/排期·空闲` |\n| 状态 | 排期 · 已满 | `objects#状态表/排期·已满` |\n| 规则 | 拒 · when | `actions#动作表/拒·when` |\n| 规则 | 议价 · when | `actions#动作表/议价·when` |\n| 规则 | 接 · when | `actions#动作表/接·when` |\n| 动作 | 登记 | `actions#动作表/登记` |\n| 动作 | 拒 | `actions#动作表/拒` |\n| 动作 | 议价 | `actions#动作表/议价` |\n| 动作 | 接 | `actions#动作表/接` |\n| 动作 | 释放 | `actions#动作表/释放` |\n| 动作 | 转已合作 | `actions#动作表/转已合作` |\n"
+  },
+  "rate_limit": 10
+}
